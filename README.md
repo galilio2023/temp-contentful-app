@@ -1,80 +1,52 @@
-## Figma URL
+# Contentful React App
 
-[Contentful](https://www.figma.com/file/XtVr3JRCGWyZESYxd9EhZK/Contentful?node-id=0%3A1&t=SNnU6FgNUQXktIFb-1)
+## Overview
+This project is a modern React application that utilizes Contentful as a headless CMS, enabling dynamic content management and seamless integration with various front-end frameworks.
 
-## Steps
+## Tech Stack
+- **React**: A JavaScript library for building user interfaces.
+- **Contentful**: A headless CMS for managing and delivering content.
+- **Vite**: A fast build tool for modern web applications.
 
-#### Install and Setup
+## Installation Steps
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/galilio2023/temp-contentful-app.git
+   cd temp-contentful-app
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-- npm install
-- npm run dev
+## Components
+- **Hero**: A component to showcase the main features of your application.
+- **Projects**: A component to display various projects managed through Contentful.
 
-#### Structure
+## Additional Resources
+- [Figma Design](https://www.figma.com/file/XtVr3JRCGWyZESYxd9EhZK/Contentful?node-id=0%3A1&t=SNnU6FgNUQXktIFb-1)
+- [Undraw Images](https://undraw.co/)
+- [Contentful Documentation](https://www.contentful.com/docs/)
 
-Create Hero and Projects components
-
-#### Hero
-
-Setup Hero component.
-
-#### Nice Images
-
-[Undraw](https://undraw.co/)
-
-#### Data
-
-Explore data.js
-
-#### Headless CMS
-
-A headless CMS is a back-end only content management system that provides content creators with an intuitive interface for creating and managing content, while leaving the front-end presentation layer to be handled by a separate system or platform. This approach allows for greater flexibility and scalability, as the content can be easily distributed to multiple channels and devices, without being limited by the constraints of a particular front-end system.
-
-#### Contentful
-
-Create a Contentful account
-
-[Contentful ](https://www.contentful.com/)
-
-##### Create Data
-
-Setup content type and create few entries
-
-#### Explore API
-
-Get Space ID, Access Token and explore code examples.
-
-Space ID - 8iz0zk8ny589
-Access Token - jZl49evlCoeARotFDKmAWFUG1PlJ981zsl06ZK13odQ
-
-#### Install SDK
-
-- npm install contentful
-
-#### Get Entries
-
-```js
+## API Integration
+To fetch entries from Contentful, use the following code snippet:
+```javascript
 import { createClient } from "contentful";
 
 const client = createClient({
-  space: "qz00uzgg3leh",
-  environment: "master", // defaults to 'master' if not set
+  space: "your_space_id",
+  environment: "master",
   accessToken: import.meta.env.VITE_API_KEY,
 });
 
 client
   .getEntries({ content_type: "projects" })
-  .then((response) => console.log(response.items))
-  .catch(console.error);
+  .then((response) => console.log(response.items));
 ```
 
-#### Custom Hook
-
-Create custom hook with loading and projects state values.
-
-#### Parse Data
-
-Setup projects array
-
-#### Setup Products Component
-
-Render data in Products component
+## License
+This project is licensed under the MIT License.
